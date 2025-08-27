@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SpaceEDU - The Final Frontier</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- The multi-layered, animated starfield background -->
+    <div class="background-container">
+        <div class="stars"></div>
+        <div class="twinkling"></div>
+    </div>
+
+    <header class="navbar">
+        <div class="logo">spaceedu</div>
+        <nav>
+            <ul>
+                <li><a href="#" class="active">Planets</a></li>
+                <li><a href="#">Trailer</a></li>
+                <li><a href="#">Tickets</a></li>
+                <li><a href="#">Blog</a></li>
+            </ul>
+        </nav>
+        <button class="enroll-btn">Enroll</button>
+    </header>
+
+    <main class="hero-section">
+        <div class="content-wrapper">
+            <h3 class="sub-title">PLANET</h3>
+            <h1 class="main-title">EARTH</h1>
+            <p class="description">
+                Learn more about this fascinating miracle that we call our home, Planet Earth. Course enrollment<br>
+                starts today. Early Bird tickets typically last a week, don't miss out!
+            </p>
+            <button class="get-started-btn">GET STARTED</button>
+        </div>
+
+        <!-- This wrapper holds all planets for correct layering -->
+        <div class="planets-wrapper">
+            <div class="planet side-planet" id="venus">
+                <img src="venus.png" alt="Venus">
+                <span>VENUS</span>
+            </div>
+
+            <div class="planet side-planet" id="mars">
+                <img src="mars.png" alt="Mars">
+                <span>MARS</span>
+            </div>
+
+            <!-- THE GIANT EARTH - CORRECTLY PLACED AND GUARANTEED TO BE VISIBLE -->
+            <div class="planet main-planet" id="earth">
+                <img src="earth.png" alt="Earth">
+            </div>
+        </div>
+
+        <div class="scroll-indicator">
+             <div class="arrow"></div>
+        </div>
+    </main>
+
+    <!-- GSAP Animation Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/gsap.min.js"></script>
+    
+    <!-- Custom JavaScript for Mindblowing Animations -->
+    <script src="script.js"></script>
+</body>
+</html>

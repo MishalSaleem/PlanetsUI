@@ -1,0 +1,80 @@
+:root {
+    --space-blue-dark: #020412;
+    --space-blue-light: #1c2735;
+    --accent-blue: #3E82F7;
+    --text-primary: #FFFFFF;
+    --text-secondary: #c2c8d1;
+    --text-muted: #7a828e;
+    --font-main: 'Montserrat', sans-serif;
+    --font-display: 'Playfair Display', serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: var(--font-main);
+    background: radial-gradient(ellipse at 50% 100%, var(--space-blue-light) 0%, var(--space-blue-dark) 60%);
+    color: var(--text-primary);
+    overflow: hidden; /* CRITICAL: Hides the rest of the giant Earth */
+    height: 100vh;
+    width: 100vw;
+}
+
+/* --- Mindblowing Animated Starfield --- */
+.background-container { position: fixed; width: 100%; height: 100%; z-index: 0; }
+@keyframes move-stars { from { transform: translateY(0); } to { transform: translateY(-100vh); } }
+.stars {
+    background: black url(https://www.transparenttextures.com/patterns/stardust.png) repeat;
+    position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    height: 200vh; /* Taller to allow for animation */
+    animation: move-stars 150s linear infinite;
+}
+.twinkling{
+    background:transparent url(https://www.transparenttextures.com/patterns/inflicted.png) repeat;
+    position:absolute; top:0; left:0; right:0; bottom:0;
+    animation: move-stars 100s linear infinite;
+    opacity: 0.7;
+}
+
+/* --- Layout & Navbar --- */
+.hero-section { height: 100vh; display: flex; justify-content: center; align-items: center; text-align: center; position: relative; }
+.navbar { display: flex; justify-content: space-between; align-items: center; padding: 30px 60px; position: fixed; width: 100%; z-index: 100; }
+.logo { font-family: var(--font-display); font-size: 24px; color: var(--accent-blue); }
+.navbar nav ul { list-style: none; display: flex; gap: 40px; }
+.navbar nav ul li a { text-decoration: none; color: var(--text-secondary); font-size: 16px; font-weight: 600; padding-bottom: 5px; border-bottom: 2px solid transparent; transition: all 0.3s; }
+.navbar nav ul li a.active, .navbar nav ul li a:hover { color: var(--text-primary); border-bottom-color: var(--accent-blue); }
+.enroll-btn { background-color: var(--accent-blue); color: white; border: none; padding: 12px 28px; border-radius: 5px; font-size: 16px; font-weight: 600; cursor: pointer; transition: all 0.3s; }
+
+/* --- Central Content (Matched to Video) --- */
+.content-wrapper { z-index: 10; margin-top: -5vh; }
+.sub-title { font-size: 16px; letter-spacing: 5px; color: var(--text-muted); margin-bottom: 15px; }
+.main-title { font-family: var(--font-display); font-size: 170px; color: var(--text-primary); line-height: 0.9; margin-bottom: 30px; font-weight: 600; }
+.description { font-size: 16px; line-height: 1.7; color: var(--text-secondary); margin-bottom: 40px; }
+.get-started-btn { background-color: var(--accent-blue); color: white; border: none; padding: 18px 45px; border-radius: 30px; font-size: 16px; font-weight: 600; cursor: pointer; transition: all 0.3s ease; }
+.get-started-btn:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(62, 130, 247, 0.2); }
+
+/* --- Planets (Positioned Correctly) --- */
+.planets-wrapper { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; }
+.planet { position: absolute; display: flex; flex-direction: column; align-items: center; }
+.planet img { width: 100%; height: auto; }
+.planet span { font-size: 14px; font-weight: 600; color: var(--text-muted); margin-top: 15px; letter-spacing: 2px; }
+
+/* GIANT EARTH AT THE BOTTOM */
+.main-planet#earth {
+    width: 1400px;
+    height: 1400px;
+    bottom: -1050px; /* This is the key to making it half-visible */
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2; /* Ensures it is above the background */
+}
+
+/* VENUS & MARS AT THE EDGES */
+.side-planet { width: 130px; top: 55%; transform: translateY(-55%); }
+#venus { left: 8%; }
+#mars { right: 8%; }
+
+/* --- Scroll Indicator --- */
+.scroll-indicator { position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); z-index: 20; }
+.arrow { width: 12px; height: 12px; border-left: 2px solid white; border-bottom: 2px solid white; transform: rotate(-45deg); animation: bounce 2s infinite; }
+@keyframes bounce { 0%, 100% { transform: translateY(0) rotate(-45deg); opacity: 1; } 50% { transform: translateY(15px) rotate(-45deg); opacity: 0.5; } }
